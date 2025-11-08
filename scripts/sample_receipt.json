@@ -1,0 +1,35 @@
+{
+  "schema": "salinity.receipt@0.1",
+  "org_id": "org_demo",
+  "job_id": "run_001",
+  "model": "llama-3-8b-finetune",
+  "provider": {
+    "name": "mock",
+    "region": "us-east-1",
+    "gpu_type": "A100-80GB",
+    "gpu_count": 1,
+    "price_snapshot": {
+      "unit": "USD/hour/node",
+      "value": 4.3,
+      "as_of": "2025-10-25T16:59:58Z",
+      "source": "pricing.yaml"
+    }
+  },
+  "time": {
+    "start": "2025-10-25T17:00:11Z",
+    "end": "2025-10-25T17:45:44Z"
+  },
+  "usage": {
+    "duration_s": 2733,
+    "utilization_avg": 0.71
+  },
+  "cost": {
+    "amount_usd": 3.264417,
+    "method": "duration*price"
+  },
+  "audit": {
+    "normalized_by": "v0.1",
+    "collector": "mock@0.1"
+  },
+  "hash": "sha256:b11f106669536efc21558c626474f447dc4f48b71a47305eeea68ad2f9c8544f"
+}

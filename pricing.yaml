@@ -1,0 +1,10 @@
+# Static pricing table for MVP.
+as_of: "2025-10-25T16:59:58Z"
+source: "pricing.yaml"
+prices:
+  A100-80GB:
+    unit: "USD/hour/node"
+    value: 4.30
+  H100-80GB:
+    unit: "USD/hour/node"
+    value: 6.20

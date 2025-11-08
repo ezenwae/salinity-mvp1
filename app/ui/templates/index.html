@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Salinity MVP (commented)</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 20px; }
+    header { display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; }
+    .card { border:1px solid #e5e7eb; border-radius:12px; padding:16px; margin-bottom:1rem; }
+    .row { display:grid; grid-template-columns: 1fr 1fr; gap:1rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>Salinity — Cost Overview</h2>
+    <div>
+      <input id="org" value="org_demo">
+      <input id="days" value="30" size="4">
+      <button onclick="loadData()">Refresh</button>
+    </div>
+  </header>
+
+  <div class="row">
+    <div class="card">
+      <h3>Cost by Model</h3>
+      <canvas id="bar"></canvas>
+    </div>
+    <div class="card">
+      <h3>Totals</h3>
+      <div id="totals">—</div>
+    </div>
+  </div>
+
+<script>
+async function loadData() {
+  const org = document.getElementById('org').value;
+  const days = document.getElementById('days').value;
+  const res = await fetch(`/v1/summary?org_id=${encodeURIComponent(org)}&days=${days}`);
+  const data = await res.json();
+  const labels = data.by_model.map(x => x.model);
+  const costs = data.by_model.map(x => x.cost);
+  if (window.barChart) window.barChart.destroy();
+  const ctx = document.getElementById('bar');
+  window.barChart = new Chart(ctx, {
+    type: 'bar',
+    data: { labels, datasets: [{ label: 'USD', data: costs }] },
+    options: { plugins: { legend: { display: false } } }
+  });
+  const total = costs.reduce((a,b)=>a+b,0);
+  document.getElementById('totals').innerText = `Models: ${labels.length} • Total: $${total.toFixed(2)}`;
+}
+loadData();
+</script>
+</body>
+</html>
